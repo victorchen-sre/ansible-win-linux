@@ -1,0 +1,17 @@
+---
+- name: Install Nginx
+  dnf:
+    name: nginx
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Start Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Deploy index.html
+  copy: 
+    content: "<h1>Linux + Nginx - Ansible Managed</h1>"
+    dest: /usr/share/nginx/html/index.html

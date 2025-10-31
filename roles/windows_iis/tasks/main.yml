@@ -1,0 +1,16 @@
+---
+- name: Install IIS
+  win_feature:
+    name: Web-Server
+    state: present
+
+- name: Enable URL Rewrite
+  win_iis_website:
+    name: Default Web Site
+    state: started
+  notify: restart iis
+
+- name Deploy default page
+  win_copy:
+    content: "<h1> Welcome - Managed By Ansible</h1>"
+    dest: C:\inetpub\wwwroot\index.html
